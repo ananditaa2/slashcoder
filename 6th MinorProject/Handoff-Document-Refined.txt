@@ -1,0 +1,343 @@
+PROJECT HAND-OFF DOCUMENT
+Student Portfolio and Placement Readiness Analysis System
+
+---
+
+1. PROJECT OVERVIEW
+
+This project is a full-stack web application that analyzes a student’s academic and professional profile to generate a placement readiness score.
+
+It collects and evaluates:
+
+* Academic marksheets
+* Resume
+* Certificates
+* GitHub profile
+* LinkedIn profile
+* Coding platform / portfolio links
+
+The system uses AI, rule-based scoring, and external APIs to produce insights and a final readiness score (0–100).
+
+---
+
+2. OBJECTIVE
+
+* Centralize student portfolio data
+* Convert raw documents into meaningful insights
+* Generate placement readiness score
+* Provide improvement suggestions
+* Demonstrate AI-assisted employability analysis
+
+---
+
+3. TECHNOLOGY STACK
+
+Frontend:
+
+* React 18
+* Vite
+* Tailwind CSS
+* Framer Motion
+* Lucide Icons
+* localStorage
+* Fetch API
+
+Backend:
+
+* FastAPI
+* Uvicorn
+* pdfplumber, pypdf
+* pytesseract, pdf2image (OCR)
+* OpenAI API
+* GitHub REST API
+* requests, urllib
+* python-dotenv
+
+---
+
+4. SYSTEM ARCHITECTURE
+
+User → React Frontend → localStorage
+↓
+FastAPI Backend
+↓
+AI + OCR + GitHub API
+
+---
+
+5. SYSTEM FLOW
+
+6. User logs in (stored in localStorage)
+
+7. Uploads documents and profile links
+
+8. Data stored in localStorage
+
+9. User clicks analyze
+
+10. Frontend sends data to backend
+
+11. Backend processes using parsing + AI
+
+12. Backend returns structured JSON
+
+13. Frontend displays results
+
+14. Final readiness score is calculated
+
+---
+
+6. FRONTEND DETAILS
+
+Key Responsibilities:
+
+* UI rendering
+* File uploads
+* Profile link handling
+* API communication
+* Data storage in localStorage
+
+Important Components:
+
+* Dashboard
+* Academics Page
+* Resume Page
+* Certificate Page
+* GitHub Page
+* LinkedIn Page
+* Platform Page
+* Job Readiness Page
+
+Authentication:
+
+* Local-only
+* Stored in localStorage
+* No encryption (prototype only)
+
+---
+
+7. BACKEND DETAILS
+
+Entry Point: main.py
+Routes: routes.py
+
+Endpoints:
+
+* POST /analyze/cgpa
+* POST /analyze/resume
+* POST /analyze/certifications
+* POST /analyze/github
+
+Backend Responsibilities:
+
+* File parsing
+* OCR fallback
+* AI-based evaluation
+* Scoring logic
+* Returning structured results
+
+---
+
+8. CORE FEATURES
+
+8.1 Academics Analysis
+
+* Extract CGPA, SGPA, backlog
+* Detect trends
+
+Scoring:
+
+* ≥ 8.5 → 95
+* 7.5–8.49 → 80
+* 6.5–7.49 → 60
+* < 6.5 → 40
+
+Backlog penalty: -15
+
+---
+
+8.2 Resume Analysis
+
+* ATS compatibility
+* SDE readiness
+
+Formula:
+Final Score = 0.4 × ATS + 0.6 × SDE
+
+Checks:
+
+* Headings
+* Formatting
+* Projects
+* Skills
+
+---
+
+8.3 Certificate Analysis
+
+* Verification via credential ID or URL
+* Provider tier classification
+
+Scoring:
+
+* Tier 1 (AWS, Google) → 5
+* Tier 2 (Coursera) → 3
+* Tier 3 (Udemy) → 1
+* No verification → 0
+
+---
+
+8.4 GitHub Analysis
+
+Evaluates:
+
+* Project quality (35%)
+* Activity (20%)
+* Project count (15%)
+* Tech diversity (15%)
+* Consistency (10%)
+* README (5%)
+
+---
+
+8.5 LinkedIn & Platform
+
+* LinkedIn is mocked
+* Platforms stored as links
+* Used for presence-based scoring
+
+---
+
+9. JOB READINESS SCORE
+
+Weights:
+
+* Academics → 24
+* Resume → 22
+* Certificates → 20
+* GitHub → 18
+* LinkedIn → 8
+* Platforms → 8
+
+Total = 100
+
+Score Levels:
+
+* 0–44 → Low
+* 45–74 → Medium
+* 75–100 → High
+
+---
+
+10. DATA STORAGE
+
+All data stored in browser localStorage:
+
+Includes:
+
+* User data
+* Uploaded files (base64)
+* Analysis results
+
+No database used
+
+---
+
+11. ENVIRONMENT VARIABLES
+
+Backend:
+
+* OPENAI_API_KEY (required)
+* OPENAI_MODEL (optional)
+* GITHUB_TOKEN (optional)
+
+Frontend:
+
+* VITE_BACKEND_URL (optional)
+
+---
+
+12. SETUP INSTRUCTIONS
+
+Frontend:
+cd frontend
+npm install
+npm run dev
+
+Backend:
+cd backend
+python -m venv .venv
+activate environment
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+
+---
+
+13. LIMITATIONS
+
+* No database
+* Plain text passwords
+* LinkedIn is mocked
+* Files stored in browser
+* No production authentication
+* OCR dependency
+* No automated testing
+
+---
+
+14. SECURITY IMPROVEMENTS REQUIRED
+
+* Add backend authentication
+* Hash passwords (bcrypt/argon2)
+* Use database
+* Secure file storage
+* Restrict CORS
+* Add validation and rate limiting
+
+---
+
+15. FUTURE IMPROVEMENTS
+
+Functional:
+
+* Database integration
+* Real LinkedIn API
+* Admin dashboard
+* Resume comparison
+
+Technical:
+
+* TypeScript
+* Docker
+* CI/CD
+* Testing
+
+AI:
+
+* Confidence scores
+* Explainable AI
+* Resume-job matching
+
+---
+
+16. DEVELOPER START GUIDE
+
+17. Read API routes
+
+18. Check frontend services
+
+19. Run backend
+
+20. Run frontend
+
+21. Upload sample data
+
+22. Test all modules
+
+---
+
+17. FINAL SUMMARY
+
+This project is an AI-powered system that evaluates student portfolios and generates a placement readiness score using document analysis, profile evaluation, and weighted scoring.
+
+---
