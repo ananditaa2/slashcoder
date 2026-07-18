@@ -19,6 +19,7 @@ export default function DocumentLibraryPage({
   emptyDescription,
   analysisConfig,
   hideShell = false,
+  buttonClass = "bg-primary hover:bg-indigo-600",
 }) {
   const { showToast } = useToast();
   const [files, setFiles] = useState(() => storage.getFiles(storageKey));
@@ -127,7 +128,7 @@ export default function DocumentLibraryPage({
                 type="button"
                 onClick={handleAnalyze}
                 disabled={!files.length || isAnalyzing}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60 ${buttonClass}`}
               >
                 {isAnalyzing ? <LoaderCircle className="animate-spin" size={16} /> : <Sparkles size={16} />}
                 {isAnalyzing ? "Analyzing..." : analysisConfig.buttonLabel}

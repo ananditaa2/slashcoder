@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { LoaderCircle, UploadCloud } from "lucide-react";
+import { LoaderCircle, UploadCloud, Info, FileText } from "lucide-react";
 import { useRef, useState } from "react";
 import { useToast } from "../context/ToastContext";
 import { serializePdfFiles, validatePdf } from "../utils/file";
@@ -45,7 +45,8 @@ export default function UploadBox({ label, onUpload }) {
   };
 
   return (
-    <motion.div
+    <>
+      <motion.div
       layout
       onDragOver={(event) => {
         event.preventDefault();
@@ -60,10 +61,10 @@ export default function UploadBox({ label, onUpload }) {
         setIsDragging(false);
         handleFiles(event.dataTransfer.files);
       }}
-      className={`glass rounded-2xl border border-dashed p-6 text-center transition ${
+      className={`bg-white border border-dashed rounded-[24px] p-8 text-center transition-all ${
         isDragging
-          ? "border-primary bg-primary/10 shadow-lg shadow-primary/10"
-          : "border-slate-300/60 dark:border-slate-600/70"
+          ? "border-red-500 bg-red-50/50 dark:bg-red-950/10"
+          : "border-red-200 dark:border-slate-800"
       }`}
     >
       <input
@@ -75,24 +76,30 @@ export default function UploadBox({ label, onUpload }) {
         onChange={(event) => handleFiles(event.target.files)}
       />
       <div className="mx-auto flex max-w-md flex-col items-center">
-        <div className="rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 p-4 text-primary dark:text-indigo-300">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 p-4">
           {isUploading ? <LoaderCircle className="animate-spin" size={28} /> : <UploadCloud size={28} />}
         </div>
-        <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
-          Drag and drop PDF files
+        <h3 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+          Drag and drop PDF files here
         </h3>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Upload {label.toLowerCase()} documents with drag-and-drop or pick them manually.
         </p>
         <button
           type="button"
           disabled={isUploading}
           onClick={() => inputRef.current?.click()}
-          className="mt-5 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-70"
+          className="mt-5 inline-flex items-center justify-center gap-2 rounded-2xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
+          <FileText size={16} />
           {isUploading ? "Uploading..." : "Choose PDF Files"}
         </button>
       </div>
     </motion.div>
+    <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-400 dark:text-slate-500">
+      <Info size={14} className="shrink-0" />
+      <span>Supported format: PDF &bull; You can upload multiple files at once</span>
+    </div>
+    </>
   );
 }

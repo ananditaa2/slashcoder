@@ -55,6 +55,14 @@ export const storage = {
   setFiles(type, files) {
     write(STORAGE_KEYS[type], files);
   },
+  updateFileVerification(type, fileId, fields) {
+    const files = this.getFiles(type);
+    const nextFiles = files.map((file) => 
+      file.id === fileId ? { ...file, ...fields } : file
+    );
+    this.setFiles(type, nextFiles);
+    return nextFiles;
+  },
   getGithub() {
     return read(STORAGE_KEYS.github, null);
   },

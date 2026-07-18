@@ -4,7 +4,7 @@ export default function MetricPill({ label, value, tone = "neutral" }) {
     success: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300",
     warning: "bg-amber-500/15 text-amber-600 dark:text-amber-300",
     danger: "bg-rose-500/15 text-rose-600 dark:text-rose-300",
-    primary: "bg-primary/15 text-primary dark:text-indigo-300",
+    primary: "bg-primary/15 text-primary dark:text-red-400",
   };
 
   return (

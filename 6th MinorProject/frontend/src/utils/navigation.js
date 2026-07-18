@@ -21,7 +21,7 @@ export const primaryNavItems = [
 ];
 
 export const dashboardCards = [
-  { title: "Academics", path: "/academics", icon: BookOpenText, accent: "from-indigo-500 to-blue-500" },
+  { title: "Academics", path: "/academics", icon: BookOpenText, accent: "from-red-600 to-black" },
   { title: "GitHub", path: "/github", icon: Github, accent: "from-slate-700 to-slate-900" },
   { title: "LinkedIn", path: "/linkedin", icon: Linkedin, accent: "from-sky-500 to-cyan-500" },
   { title: "Resume", path: "/resume", icon: FileText, accent: "from-emerald-500 to-green-500" },

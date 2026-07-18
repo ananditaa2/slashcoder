@@ -4,13 +4,17 @@ import AppShell from "../components/AppShell";
 import DocumentLibraryPage from "./DocumentLibraryPage";
 import JobReadinessPage from "./JobReadinessPage";
 import InterviewQuestionsPage from "./InterviewQuestionsPage";
+import TeacherAuditPanel from "../components/TeacherAuditPanel";
 import MetricPill from "../components/MetricPill";
 import { backendApi } from "../services/backendApi";
 import { dataUrlToFile } from "../utils/file";
+import { ShieldCheck, User } from "lucide-react";
 
 export default function AcademicsPage() {
   const location = useLocation();
   const [activeTab, setActiveTab] = useState("academics");
+  const [role, setRole] = useState("student");
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     if (location.state?.activeTab) {
@@ -64,58 +68,94 @@ export default function AcademicsPage() {
     ),
   };
 
+  const headerActions = activeTab === "academics" ? (
+    <div className="flex gap-2">
+      <button
+        onClick={() => setRole("student")}
+        className={`flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all border ${
+          role === "student"
+            ? "bg-red-600 border-red-600 text-white shadow-md shadow-red-500/10"
+            : "bg-white border-slate-200 text-slate-500 hover:text-red-600 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-400"
+        }`}
+      >
+        <User size={14} />
+        Student View
+      </button>
+      <button
+        onClick={() => setRole("teacher")}
+        className={`flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all border ${
+          role === "teacher"
+            ? "bg-red-600 border-red-600 text-white shadow-md shadow-red-500/10"
+            : "bg-white border-slate-200 text-slate-500 hover:text-red-600 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-400"
+        }`}
+      >
+        <ShieldCheck size={14} />
+        Teacher Audit
+      </button>
+    </div>
+  ) : null;
+
   return (
     <AppShell
       title="Academics & Placement"
       description="Manage your academic records, marksheets, and evaluate your placement readiness score."
+      actions={headerActions}
     >
-      <div className="mb-6 flex border-b border-slate-200 dark:border-slate-800">
-        <button
-          type="button"
-          onClick={() => setActiveTab("academics")}
-          className={`pb-3 text-sm font-semibold transition-all border-b-2 px-4 ${
-            activeTab === "academics"
-              ? "border-primary text-primary"
-              : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-          }`}
-        >
-          Academics Documents
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("readiness")}
-          className={`pb-3 text-sm font-semibold transition-all border-b-2 px-4 ${
-            activeTab === "readiness"
-              ? "border-primary text-primary"
-              : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-          }`}
-        >
-          Placement Readiness
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("interview")}
-          className={`pb-3 text-sm font-semibold transition-all border-b-2 px-4 ${
-            activeTab === "interview"
-              ? "border-primary text-primary"
-              : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-          }`}
-        >
-          Interview Prep
-        </button>
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 dark:border-slate-800 gap-4">
+        <div className="flex border-b border-transparent">
+          <button
+            type="button"
+            onClick={() => setActiveTab("academics")}
+            className={`pb-3 text-sm font-semibold transition-all border-b-2 px-4 ${
+              activeTab === "academics"
+                ? "border-red-600 text-red-600"
+                : "border-transparent text-slate-500 hover:text-red-500 dark:hover:text-red-400"
+            }`}
+          >
+            Academics Documents
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("readiness")}
+            className={`pb-3 text-sm font-semibold transition-all border-b-2 px-4 ${
+              activeTab === "readiness"
+                ? "border-red-600 text-red-600"
+                : "border-transparent text-slate-500 hover:text-red-500 dark:hover:text-red-400"
+            }`}
+          >
+            Placement Readiness
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("interview")}
+            className={`pb-3 text-sm font-semibold transition-all border-b-2 px-4 ${
+              activeTab === "interview"
+                ? "border-red-600 text-red-600"
+                : "border-transparent text-slate-500 hover:text-red-500 dark:hover:text-red-400"
+            }`}
+          >
+            Interview Prep
+          </button>
+        </div>
       </div>
 
       {activeTab === "academics" ? (
-        <DocumentLibraryPage
-          storageKey="academics"
-          title="Academics"
-          description="Upload marksheets, transcripts, or academic PDFs to build a strong academic section."
-          uploadLabel="Academic Documents"
-          emptyTitle="No academic files uploaded yet"
-          emptyDescription="Start by adding transcripts, scorecards, or semester results in PDF format."
-          analysisConfig={analysisConfig}
-          hideShell={true}
-        />
+        role === "student" ? (
+          <DocumentLibraryPage
+            key={refreshKey}
+            storageKey="academics"
+            title="Academics"
+            description="Upload marksheets, transcripts, or academic PDFs to build a strong academic section."
+            uploadLabel="Academic Documents"
+            emptyTitle="No academic files uploaded yet"
+            emptyDescription="Upload your marksheets, transcripts, and other academic documents to build your academic profile."
+            analysisConfig={analysisConfig}
+            hideShell={true}
+            buttonClass="bg-red-600 hover:bg-red-700"
+          />
+        ) : (
+          <TeacherAuditPanel key={refreshKey} onUpdate={() => setRefreshKey(prev => prev + 1)} />
+        )
       ) : activeTab === "readiness" ? (
         <JobReadinessPage hideShell={true} />
       ) : (
